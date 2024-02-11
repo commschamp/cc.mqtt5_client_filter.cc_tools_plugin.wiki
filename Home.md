@@ -2,6 +2,7 @@
 As a prerequisite please read [How to Use CommsChampion Tools](https://github.com/commschamp/cc_tools_qt/wiki/How-to-Use-CommsChampion-Tools) wiki
 page first.
 
+## Plugin Configuration
 The **MQTT5 Client Filter** plugin is expected to be listed in the "Filter" list of the available plugins.
 
 ![image: available mqtt5 filter plugin](image/available_mqtt5_client_filter.png)
@@ -32,6 +33,8 @@ use topic aliasing to save some network traffic.
 
 ![image: publish config](image/topic_alias_config.png)
 
+## Connecting
+
 Depending on the implemented features the plugin configuration may be missing things to allow extended
 MQTT5 configuration features for the **CONNECT** and **SUBSCRIBE** functionalities, such as using extra properties. If this is the case
 please [submit](https://github.com/commschamp/cc.mqtt5_client_filter.cc_tools_plugin?tab=readme-ov-file#contact-information) the required feature request.
@@ -43,6 +46,12 @@ When the plugins are applied there is a need to connect the TCP/IP socket to the
 When the socket is connected the filter plugin sends appropriate **CONNECT** AND **SUBSCRIBE**
 MQTT5 messages in the background to allow the reception of the messages. If no error pop-up message
 appeared then the connection is established and the tool is ready to send / receive messages.
+
+Any messages that the broker sends to the tool get processed by the filter and the payload is
+delivered to the protocol plugin for processing. As the result the reported protocol messages
+get displayed in the "All Messages" area.
+
+## Publishing
 
 The **CommsChampion Tools** allow selection and configuration of the application protocol message to
 be sent.
@@ -120,5 +129,17 @@ To add user properties use **mqtt5.user_props** with an array of the objects con
     ]
 }
 ```
+
+## Handling Topics Containing Protocol Message ID
+The **MQTT5 Client Filter Plugin** communicates only message payload to the protocol plugin. In cases that
+some topic element contains the message ID, there is a need to implement a separate **filter** plugin which
+will analyse the reported **topic** from the message properties and will modify the raw data forwarded to
+the protocol plugin accordingly (such as prefixing it with the appropriate numeric message ID).
+
+In the opposite direction (sending the message) such filter plugin will have to strip the message ID prefix from
+the raw data received from the protocol plugin before forwarding it to the **MQTT5 Client Filter Plugin** and
+set the **mqtt5.topic** property to the appropriate value.
+
+
 
 
