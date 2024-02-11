@@ -7,7 +7,7 @@ The **MQTT5 Client Filter** plugin is expected to be listed in the "Filter" list
 ![image: available mqtt5 filter plugin](image/available_mqtt5_client_filter.png)
 
 For the basic non encrypted connection select "TCP/IP Client Socket" and configure it accordingly. The
-standard MQTT5 port is **1883**. The MQTT5 filter plugin is also expected to be configured accordingly.
+standard MQTT5 port is **1883**. The MQTT5 filter plugin is also expected to be configured as needed.
 
 ![image: tcp config](image/tcp_config.png)
 
@@ -41,9 +41,10 @@ When the plugins are applied there is a need to connect the TCP/IP socket to the
 ![image: connect socket](image/socket_connect.png)
 
 When the socket is connected the filter plugin sends appropriate **CONNECT** AND **SUBSCRIBE**
-MQTT5 messages to allow the reception of the messages.
+MQTT5 messages in the background to allow the reception of the messages. If no error pop-up message
+appeared then the connection is established and the tool is ready to send / receive messages.
 
-The **CommsChampion Tools** allow then selection and configuration of the application protocol message to
+The **CommsChampion Tools** allow selection and configuration of the application protocol message to
 be sent.
 
 ![image: publish preparation](image/publish_prep.png)
@@ -53,8 +54,8 @@ the "Extra Info" display is chosen, the used MQTT5 publish topic and QoS values 
 
 ![image: publish info](image/publish_info.png)
 
-It is possible to override the default configuration by preparing the JSON object of the "Extra Info" for
-the message to be sent out using just properties than need to be overridden.
+It is possible to override the default configuration of the message to be sent out by preparing the JSON object of the "Extra Info"
+using just properties than need to be overridden.
 
 ![image: publish override](image/publish_override.png)
 
