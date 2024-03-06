@@ -64,7 +64,9 @@ the "Extra Info" display is chosen, the used MQTT5 publish topic and QoS values 
 ![image: publish info](image/publish_info.png)
 
 It is possible to override the default configuration of the message to be sent out by preparing the JSON object of the "Extra Info"
-using just properties than need to be overridden.
+using just properties than need to be overridden. To override the default
+publish topic use **mqtt5.topic** property. To override the default publish QoS
+value, use **mqtt5.qos** property.
 
 ![image: publish override](image/publish_override.png)
 
